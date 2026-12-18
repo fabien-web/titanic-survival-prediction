@@ -1,0 +1,17 @@
+/.venv/
+/titanic/
+/data/*.csv
+*.pdf
+*.pptx
+*.joblib
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+/reports/
+/models/
+/.local/
+.env*
+.vscode/
+*.zip
+.DS_Store
