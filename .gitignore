@@ -1,6 +1,5 @@
 /.venv/
-/titanic/
-/data/*.csv
+*.csv
 *.pdf
 *.pptx
 *.joblib

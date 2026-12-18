@@ -1,0 +1,64 @@
+name: Validation et publication
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: Qualité Python
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version: "0.13.8"
+      - run: uv sync --locked
+      - run: uv run --locked ruff check
+      - run: uv run --locked ruff format --check
+      - run: uv run --locked pytest -q
+
+  build:
+    name: Générer le rapport
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version: "0.13.8"
+      - run: uv sync --locked --no-dev
+      - run: uv run --locked --no-dev python main.py
+      - uses: actions/upload-pages-artifact@v5.0.1
+        with:
+          path: reports
+          retention-days: 7
+
+  deploy:
+    name: Publier sur Pages
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency: pages
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: production
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Déployer le rapport approuvé
+        id: deployment
+        uses: actions/deploy-pages@v5.0.1
