@@ -6,7 +6,7 @@ import joblib
 import pandas as pd
 from sklearn.ensemble import RandomForestClassifier
 
-from config import PARAMS
+from src.config import PARAMS
 
 
 def fit(x: pd.DataFrame, y: pd.Series) -> RandomForestClassifier:

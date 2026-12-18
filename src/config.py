@@ -2,9 +2,9 @@
 
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
-RAW = ROOT / "titanic"
-SUMMARY = ROOT / "data" / "profils.json"
+ROOT = Path(__file__).resolve().parents[1]
+RAW = ROOT / "data"
+SUMMARY = RAW / "profils.json"
 REPORTS = ROOT / "reports"
 MODELS = ROOT / "models"
 FEATURES = ["Pclass", "Female", "Family"]

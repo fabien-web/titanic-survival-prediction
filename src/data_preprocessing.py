@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from config import FEATURES, RAW, SUMMARY
+from src.config import FEATURES, RAW, SUMMARY
 
 
 def prepare(frame: pd.DataFrame) -> pd.DataFrame:
@@ -73,7 +73,7 @@ def load(raw: Path = RAW, summary: Path = SUMMARY) -> tuple[dict, pd.DataFrame |
     if train.exists() or test.exists():
         if not (train.is_file() and test.is_file()):
             raise FileNotFoundError(
-                "Les deux CSV train.csv et test.csv sont nécessaires dans titanic/"
+                "Les deux CSV train.csv et test.csv sont nécessaires dans data/"
             )
         stats = summarize(pd.read_csv(train))
         holdout = pd.read_csv(test)

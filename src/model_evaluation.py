@@ -4,7 +4,7 @@ import pandas as pd
 from sklearn.metrics import accuracy_score, confusion_matrix, precision_score, recall_score
 from sklearn.model_selection import train_test_split
 
-from config import SEED, VALIDATION_SIZE
+from src.config import SEED, VALIDATION_SIZE
 from src.model_training import fit
 
 

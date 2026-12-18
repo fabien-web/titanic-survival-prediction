@@ -5,8 +5,8 @@ import joblib
 import pandas as pd
 import pytest
 
-from config import FEATURES, SUMMARY
 from main import run
+from src.config import FEATURES, SUMMARY
 from src.data_preprocessing import expand, load, prepare, summarize
 from src.model_evaluation import evaluate
 from src.model_training import fit

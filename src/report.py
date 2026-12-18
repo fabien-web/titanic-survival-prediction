@@ -7,7 +7,7 @@ from html import escape
 from pathlib import Path
 from string import Template
 
-from config import PARAMS, SEED
+from src.config import PARAMS, SEED
 
 
 def revision() -> str:

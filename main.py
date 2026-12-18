@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from config import MODELS, RAW, REPORTS, SUMMARY
+from src.config import MODELS, RAW, REPORTS, SUMMARY
 from src.data_preprocessing import expand, load, prepare
 from src.model_evaluation import evaluate
 from src.model_training import fit, save
