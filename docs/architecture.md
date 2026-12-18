@@ -28,9 +28,9 @@ flowchart LR
   A --> V[model_evaluation.py]
   V --> T
   A --> R[report.py et report.html]
-  C[config.py] --> A
+  C[src/config.py] --> A
   PR[Pull request] --> Q[uv sync, Ruff et pytest]
-  Q --> B[Revue par le binôme]
+  Q --> B[Revue par un autre membre]
   B --> S[Fusion sur main]
   S --> U[Nouvelle CI sur main]
   U --> A
