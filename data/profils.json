@@ -1,0 +1,93 @@
+{
+  "profiles": [
+    {
+      "Pclass": 1,
+      "Female": 0,
+      "Family": 0,
+      "size": 75,
+      "sum": 25
+    },
+    {
+      "Pclass": 1,
+      "Female": 0,
+      "Family": 1,
+      "size": 47,
+      "sum": 20
+    },
+    {
+      "Pclass": 1,
+      "Female": 1,
+      "Family": 0,
+      "size": 34,
+      "sum": 33
+    },
+    {
+      "Pclass": 1,
+      "Female": 1,
+      "Family": 1,
+      "size": 60,
+      "sum": 58
+    },
+    {
+      "Pclass": 2,
+      "Female": 0,
+      "Family": 0,
+      "size": 72,
+      "sum": 7
+    },
+    {
+      "Pclass": 2,
+      "Female": 0,
+      "Family": 1,
+      "size": 36,
+      "sum": 10
+    },
+    {
+      "Pclass": 2,
+      "Female": 1,
+      "Family": 0,
+      "size": 32,
+      "sum": 29
+    },
+    {
+      "Pclass": 2,
+      "Female": 1,
+      "Family": 1,
+      "size": 44,
+      "sum": 41
+    },
+    {
+      "Pclass": 3,
+      "Female": 0,
+      "Family": 0,
+      "size": 264,
+      "sum": 32
+    },
+    {
+      "Pclass": 3,
+      "Female": 0,
+      "Family": 1,
+      "size": 83,
+      "sum": 15
+    },
+    {
+      "Pclass": 3,
+      "Female": 1,
+      "Family": 0,
+      "size": 60,
+      "sum": 37
+    },
+    {
+      "Pclass": 3,
+      "Female": 1,
+      "Family": 1,
+      "size": 84,
+      "sum": 35
+    }
+  ],
+  "missing": {
+    "Age": 177,
+    "Cabin": 687,
+    "Embarked": 2
+  }
+}
