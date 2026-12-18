@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Titanic · Rapport de validation</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f6f0;color:#122f39;font:17px/1.55 system-ui,sans-serif}
+main,nav,footer{width:min(1080px,90%);margin:auto}header{background:#102e39;color:#fffaf0;border-bottom:5px solid #d59c62}
+nav,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+nav,footer{padding:24px 0;font:14px monospace}nav{border-bottom:1px solid #59747d}
+a{color:inherit;text-underline-offset:4px}h1,h2,.big{font-family:Georgia,serif;font-weight:400;line-height:1.04;margin:0}
+h1{font-size:clamp(44px,6vw,78px);letter-spacing:-.04em}h2{font-size:32px;margin:12px 0 22px}
+header .row{padding:52px 0}.big{font-size:clamp(58px,8vw,100px);color:#92e1cd;letter-spacing:-.04em}
+small{font:bold 12px monospace;letter-spacing:.11em;text-transform:uppercase;color:#136b63}header small{color:#efb67f}
+p{max-width:70ch;margin:12px 0}article{padding:32px 0;border-bottom:1px solid #b9c9c8}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:5%}table{width:100%;border-spacing:4px;text-align:center}
+td,th{padding:10px}th{font-size:14px}td{background:#f3ddcb;font:26px Georgia}td.ok{background:#17665f;color:white}
+.bar{margin:18px 0;display:grid;align-items:center;grid-template-columns:130px 1fr 70px;gap:10px;font-size:15px}
+.bar div{background:#dae4df}.bar i{display:block;height:16px;background:#17665f}.bar b{text-align:right}
+footer{padding-bottom:50px} @media(max-width:780px){.grid{display:block}header .row{padding:32px 0}.bar{grid-template-columns:110px 1fr 65px}td,th{padding:6px}}
+</style></head>
+<body><header><nav><strong>BUT SD &nbsp; / &nbsp; TITANIC</strong><a href="https://github.com/fabien-web/titanic-survival-prediction">Code sur GitHub ↗</a></nav>
+<div class="row" style="width:min(1080px,90%);margin:auto"><div><small>Forêt aléatoire · Validation</small><h1>Prédire la survie<br>à bord du Titanic</h1></div>
+<div><div class="big">$accuracy</div>$correct prédictions correctes sur $valid</div></div></header>
+<main><article><small>01 &nbsp; Résultat</small><h2>Le modèle repère $tp des $positive survivants</h2>
+<p>Prédire systématiquement un décès donnerait $baseline de bonnes réponses. La forêt fait mieux, mais elle manque encore $fn survivants. L’exactitude seule masque cette limite.</p></article>
+<div class="grid"><article><small>02 &nbsp; Validation · $valid personnes</small><h2>Où le modèle se trompe</h2>
+<table aria-label="Matrice de confusion"><thead><tr><th>Observation ↓</th><th>Décès prédit</th><th>Survie prédite</th></tr></thead>
+<tbody><tr><th scope="row">Décès</th><td class="ok">$tn</td><td>$fp</td></tr><tr><th scope="row">Survie</th><td>$fn</td><td class="ok">$tp</td></tr></tbody></table>
+<p>Pour la survie, la précision atteint <b>$precision</b> et le rappel <b>$recall</b>.</p></article>
+<article><small>03 &nbsp; Ensemble annoté · $total personnes</small><h2>Survie observée par classe</h2>$bars
+<p>Les $total observations comprennent $alive survivants. Les écarts entre classes décrivent cet échantillon et ne démontrent pas un effet causal.</p></article></div>
+<article><small>04 &nbsp; Méthode</small><h2>Des profils aux prédictions</h2>
+<p>Les 12 profils combinent classe, sexe et présence d’un proche à bord. Les champs incomplets sont exclus du modèle sans supprimer de passagers. Valeurs manquantes par colonne : $missing.</p>
+<p>Le découpage stratifié (graine $seed) réserve $train observations à l’entraînement et $valid à la validation. La forêt compte $n_estimators arbres de profondeur maximale $max_depth (graine $random_state).</p>
+<p>Le modèle final utilise ensuite les $total observations. Le score présenté ici provient de la validation interne, car le jeu de test Kaggle ne fournit pas la survie réelle.</p></article></main>
+<footer><span>Généré le $date · commit $sha</span><a href="metrics.json">Métriques JSON</a><a href="https://www.kaggle.com/competitions/titanic">Source Kaggle</a></footer></body></html>
