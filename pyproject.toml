@@ -1,0 +1,24 @@
+[project]
+name = "titanic-survival-prediction"
+version = "1.0.0"
+description = "Pipeline reproductible de classification et rapport Titanic"
+requires-python = ">=3.13,<3.14"
+dependencies = ["pandas>=2.2,<4", "scikit-learn>=1.6,<2", "joblib>=1.4,<2"]
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "ruff>=0.12,<1"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+extend-exclude = ["*.ipynb"]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "D", "ANN"]
+ignore = ["D203", "D213", "D400", "D401", "D415", "D205", "E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["D100"]
